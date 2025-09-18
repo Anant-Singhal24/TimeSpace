@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-300 ease-in-out;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 hover:shadow-lg dark:bg-primary-700 dark:hover:bg-primary-600;
+  }
+
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply bg-white dark:bg-dark-800 rounded-lg shadow-md p-6 transition-all duration-300 dark:shadow-lg dark:shadow-dark-900/20 border border-transparent dark:border-dark-100;
+  }
+
+  /* Special class for code scrolling */
+  .code-scroller {
+    white-space: pre !important;
+    overflow-wrap: normal !important;
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* No scrollbars for syntax highlighter */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    overflow: hidden !important;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Only show scrollbars on textarea */
+  .single-scrollbar {
+    overflow: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  .dark .single-scrollbar {
+    scrollbar-color: rgba(75, 85, 99, 0.5) transparent;
+  }
+
+  .single-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .single-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .single-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-700 rounded-md;
+  }
+
+  /* Remove borders from syntax highlighter */
+  pre {
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    white-space: pre !important;
+  }
+
+  code {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    white-space: pre !important;
+    word-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+
+  /* Basic scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-700 rounded-md;
+  }
+
+  /* Firefox scrollbar */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  .dark .custom-scrollbar {
+    scrollbar-color: rgba(75, 85, 99, 0.5) transparent;
+  }
+
+  /* Fix for extra scrollbars in Firefox */
+  @-moz-document url-prefix() {
+    .syntax-highlighter {
+      scrollbar-width: none !important;
+    }
+  }
+
+  /* Safari and iOS fixes */
+  @supports (-webkit-touch-callout: none) {
+    .custom-scrollbar {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
